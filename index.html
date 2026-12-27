@@ -16,7 +16,12 @@ header:before{content:"";width:.52em;height:1.3em;background:#ffc338;transform:s
 h1{font:italic 1000 clamp(3.8rem,8.25vw,8.5rem)/.98 system-ui,sans-serif;letter-spacing:-.075em;margin:.6em 0 .25em -.045em;text-transform:uppercase;white-space:nowrap}
 span{color:#ffcc43}
 p{color:#d9e7ff;max-width:38ch;font-size:clamp(1rem,1.5vw,1.36rem)}
-footer{margin-top:2.6rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem;font-weight:700;flex-wrap:wrap}
+footer{margin-top:1.8rem;font-size:.9rem;font-weight:700}
+.status,nav{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+nav{margin-top:1.25rem;gap:1.6rem}
+nav a{display:inline-flex;min-height:44px;align-items:center;color:#cbdcfb;text-underline-offset:.28rem}
+nav a:hover,nav a:focus-visible{color:#ffcc43}
+nav a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 strong{padding:.32rem .85rem;background:#ffcc43;color:#091737;transform:skew(-8deg)}
 img{display:block;width:100%;height:100%;object-fit:cover;object-position:52% center;mask-image:linear-gradient(100deg,transparent 0%,#000 23%)}
 @media(max-aspect-ratio:11/10){
@@ -35,7 +40,10 @@ footer{margin-top:1.5rem}
 <h1>Air <span>Leap</span></h1>
 <p>You have 60 seconds to reach the next gate. Swipe up and hold to clear a canyon, slide under blades, and fire back at the rocket-riding boss.</p>
 <p>Beat him at the second gate to earn your first dragon ride. When will you use it?</p>
-<footer><strong>In development</strong> iOS &amp; Android</footer>
+<footer>
+<div class="status"><strong>In development</strong> iOS &amp; Android</div>
+<nav aria-label="Studio"><a href="support.html">Player support</a><a href="privacy.html">Privacy policy</a></nav>
+</footer>
 </article>
 <img src="air-leap.png" alt="The Air Leap runner in a red headband, charging a fireball">
 </main>

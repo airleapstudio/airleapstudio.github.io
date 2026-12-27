@@ -1,0 +1,117 @@
+:root {
+  color-scheme: dark;
+  --sky: #091737;
+  --ice: #d5e3fe;
+  --muted: #acbedf;
+  --gold: #ffcc43;
+  --rule: #2b4167;
+  --blue: #87dfff;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--sky); color: var(--ice); font: 1rem/1.65 system-ui, sans-serif; overflow-wrap: anywhere }
+a { color: var(--blue); text-underline-offset: .2em; text-decoration-thickness: 1px }
+a:hover, nav a:hover, summary:hover { color: var(--gold) }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 2px }
+.skip { position: absolute; top: -9rem; left: .8rem; padding: .65rem; z-index: 5; background: var(--sky) }
+.skip:focus { top: .8rem }
+.wrap { width: min(1120px, 90%); margin: auto }
+.mast, footer, nav { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap }
+.mast, footer { min-height: 76px; justify-content: space-between; padding-block: .8rem; gap: .5rem }
+.studio { color: white; font-weight: 850; font-size: .85rem; letter-spacing: .135em; text-transform: uppercase; text-decoration: none; white-space: nowrap }
+.studio::before { content: ""; display: inline-block; width: .48em; height: 1.17em; transform: skew(-20deg); margin: 0 1.54em -.1em .2em; background: var(--gold); box-shadow: .74em 0 #ff5939 }
+nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-size: .94rem; font-weight: 650; color: var(--ice) }
+nav [aria-current] { color: var(--gold); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .48em }
+.banner { background: #102952; position: relative; isolation: isolate; overflow: hidden }
+.banner::before {
+  content: ""; position: absolute; inset: 0 0 0 44%; z-index: -1;
+  background: url(air-leap.png) center 42% / cover no-repeat;
+  mask-image: linear-gradient(100deg, transparent 5%, black 54%);
+}
+.banner .wrap { padding-block: 3.35rem }
+.label { color: var(--gold); font-size: .77rem; text-transform: uppercase; font-weight: 800; letter-spacing: .16em }
+h1, h2, h3, strong { color: white }
+h1 { margin: .15em 0 .2em -.04em; font: italic 1000 clamp(2.6rem,5.7vw,5rem)/1.08 system-ui,sans-serif; text-transform: uppercase; letter-spacing: -.065em }
+h1 em { color: var(--gold); margin-left: .07em }
+.banner p { margin: 0 }
+.columns { display: grid; grid-template-columns: minmax(230px, .49fr) minmax(0, 1fr); align-items: start; gap: clamp(2rem,6vw,6rem); padding-block: 3.2rem 4.6rem }
+aside { position: sticky; top: 2rem; font-size: .96rem }
+.contact { padding: 1.45rem; background: #10264b; border-radius: 1rem; border-top: 4px solid var(--gold) }
+.contact a { font-weight: 750 }
+.mail { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; width: 100%; background: var(--gold); color: #091737; border-radius: .62rem; text-decoration: none; gap: .65rem; font-weight: 750 }
+.mail:hover { background: #ffdf7b; color: #091737 }
+.contact p:last-child { margin-bottom: 0; font-size: .88rem; color: #c6d7fa }
+h2 { font-size: 1.52rem; line-height: 1.22; letter-spacing: -.03em; margin: 0 0 .65rem }
+h3 { font-size: 1.12rem; margin: 1.3rem 0 .4rem }
+p { margin: 0 0 1rem }
+ul { padding-left: 1.35rem }
+li { margin-block: .52rem }
+li::marker { color: var(--gold) }
+section { scroll-margin-top: 1.25rem }
+section + section { margin-top: 2.45rem }
+.faq h2 { display: flex; align-items: center; gap: .7rem; margin-bottom: .95rem }
+svg { width: 1.25em; height: 1.25em; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; flex: none }
+.faq svg { color: var(--gold) }
+details { border-top: 1px solid var(--rule) }
+details:last-child { border-bottom: 1px solid var(--rule) }
+summary { list-style: none; cursor: pointer; font-size: 1.045rem; font-weight: 670; color: white; display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; padding-block: 1rem; line-height: 1.4 }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; color: var(--gold); font-size: 1.45rem; line-height: 1; font-weight: 500 }
+details[open] summary::after { content: "−" }
+details[open] summary { color: var(--gold) }
+details p { padding-right: 1rem }
+.toc { padding-left: 1.25rem; margin: .7rem 0 1.65rem }
+.toc li { padding-left: .4rem; margin: 0 }
+.toc li::marker { font-weight: 700; font-variant-numeric: tabular-nums }
+.toc a { color: var(--ice); display: block; padding-block: .46rem; text-decoration: none }
+.toc a:hover { color: var(--gold); text-decoration: underline }
+.policy { max-width: 71ch }
+.policy h2 { font-size: 1.45rem }
+.policy section { border-top: 1px solid var(--rule); margin-top: 1.65rem; padding-top: 1.65rem }
+.policy p:last-child { margin-bottom: 0 }
+footer { border-top: 1px solid var(--rule); padding-block: 1.35rem }
+@media(max-width: 850px), (max-height: 650px) { aside { position: static } }
+@media(max-width: 850px) {
+  .wrap { width: min(92%, 720px) }
+  .columns { grid-template-columns: 100%; padding-block: 2.1rem 3.2rem }
+  .contact { padding: 1.25rem }
+  .contact .mail { max-width: 18rem }
+  .toc { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 1.9rem; margin-bottom: .3rem }
+  .banner::before { left: 40%; mask-image: linear-gradient(98deg, transparent 12%, black 80%) }
+  .banner .wrap { padding-block: 2.5rem }
+}
+@media(max-width: 620px) {
+  .wrap { width: 89% }
+  .mast { min-height: 62px; padding-block: .44rem }
+  .studio { font-size: .79rem; letter-spacing: .09em }
+  .mast .studio span { display: none }
+  nav { gap: 1rem }
+  nav a { font-size: .89rem }
+  h1 { font-size: clamp(2.28rem,9.7vw,3.22rem); line-height: .99; margin-block: .35em .44em }
+  h1 em { display: block; margin: 0 }
+  .banner .wrap { padding-block: 1.75rem }
+  .banner::before {
+    inset: 0 0 0 30%;
+    background: linear-gradient(to top,#102952 0%,rgba(16,41,82,.75) 16%,transparent 49%),
+      linear-gradient(to right,#102952,rgba(16,41,82,.72) 25%,transparent 70%),
+      url(air-leap.png) 45% 42% / cover no-repeat;
+    mask-image: none;
+  }
+  .banner p { font-size: .86rem; text-shadow: 0 1px 5px var(--sky) }
+  .banner .label { font-size: .69rem; letter-spacing: .09em }
+  .columns { padding-top: 1.55rem }
+  .contact .mail { max-width: none }
+  .toc { font-size: .89rem }
+  .toc a { padding-block: .63rem; line-height: 1.35 }
+  .policy h2 { font-size: 1.32rem }
+  .faq h2 { font-size: 1.4rem }
+  summary { font-size: 1rem }
+  details p { padding: 0 }
+}
+@media(max-width: 370px) { .toc { display: block } }
+@media print {
+  body, .banner, h1, h1 em, h2, h3, p, a, strong, .contact { color: black; background: white }
+  aside, .mast, footer, .banner::before, .label { display: none }
+  .columns { display: block; padding: 0 }
+  .banner .wrap { padding-block: 1rem }
+  h2 { break-after: avoid }
+}
